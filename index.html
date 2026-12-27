@@ -4,6 +4,8 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="theme-color" content="#080808">
+<link rel="manifest" href="manifest.json">
+<link rel="apple-touch-icon" href="assets/icon-192.png">
 <title>Brabo's Distribuidora | Delivery de Bebidas</title>
 <style>
 :root{--yellow:#ffe000;--black:#080808;--green:#08a52d;--ink:#111;--muted:#666}
@@ -201,7 +203,7 @@ function renderCart(){
  const entries=Object.entries(cart),count=entries.reduce((s,[,v])=>s+v.qty,0),total=entries.reduce((s,[,v])=>s+v.qty*v.price,0);
  document.getElementById('cartCount').textContent=count;
  document.getElementById('cartTotal').textContent='Total: '+money(total);
- document.getElementById('cartItems').innerHTML=entries.length?entries.map(([name,item])=>`<div class="cart-line"><span><b>${name}</b><br>${money(item.price)} cada</span><span class="qty"><button onclick="changeQty('${name.replace(/'/g,"\\'")}',-1)">−</button>${item.qty}<button onclick="changeQty('${name.replace(/'/g,"\\'")}',1)">+</button></span></div>`).join(''):'<p class="empty">Seu carrinho está vazio.</p>';
+ document.getElementById('cartItems').innerHTML=entries.length?entries.map(([name,item])=>`<div class="cart-line"><span><b>${name}</b><br>${money(item.price)} cada</span><span class="qty"><button onclick="changeQty('${name.replace(/'/g,"\'")}',-1)">−</button>${item.qty}<button onclick="changeQty('${name.replace(/'/g,"\'")}',1)">+</button></span></div>`).join(''):'<p class="empty">Seu carrinho está vazio.</p>';
 }
 function checkout(){
  const entries=Object.entries(cart);if(!entries.length){alert('Adicione pelo menos um produto ao carrinho.');return}
@@ -214,6 +216,12 @@ function goWhatsApp(){window.open(`https://wa.me/${PHONE}?text=${encodeURICompon
 document.getElementById('openCart').addEventListener('click',()=>document.getElementById('cartPanel').classList.toggle('open'));
 document.getElementById('closeCart').addEventListener('click',()=>document.getElementById('cartPanel').classList.remove('open'));
 showCategory("latao");
+
+if ("serviceWorker" in navigator) {
+  window.addEventListener("load", () => {
+    navigator.serviceWorker.register("./service-worker.js").catch(() => {});
+  });
+}
 </script>
 </body>
 </html>

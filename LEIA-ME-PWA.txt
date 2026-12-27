@@ -1,0 +1,12 @@
+BRABO'S DISTRIBUIDORA — PWA PRONTO PARA GITHUB PAGES (v2)
+
+Conteúdo deste ZIP:
+1. index.html          -> substitui o index.html na raiz do repositório (já ligado ao manifest e service worker)
+2. manifest.json       -> subir na raiz do repositório
+3. service-worker.js   -> subir na raiz do repositório
+4. assets/icon-192.png -> subir dentro da pasta assets/ (texto corrigido e centralizado)
+5. assets/icon-512.png -> subir dentro da pasta assets/ (texto corrigido e centralizado)
+
+Depois do upload no GitHub, aguarde 1-2 minutos e abra:
+https://sophiafavero087-sudo.github.io/Brabos-/
+no Chrome (de preferência em aba anônima) e toque no menu (⋮) -> Instalar aplicativo.
