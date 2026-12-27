@@ -1,0 +1,219 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#080808">
+<title>Brabo's Distribuidora | Delivery de Bebidas</title>
+<style>
+:root{--yellow:#ffe000;--black:#080808;--green:#08a52d;--ink:#111;--muted:#666}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;font-family:Arial,Helvetica,sans-serif;color:var(--ink);background:#fff}
+a{color:inherit;text-decoration:none}button{font:inherit;cursor:pointer}
+header{height:96px;background:#070707;color:#fff;display:flex;align-items:center;justify-content:space-between;padding:0 clamp(18px,3vw,42px);gap:24px;position:sticky;top:0;z-index:20;border-bottom:1px solid #222}
+.brand{display:flex;align-items:center;gap:12px;min-width:240px}.brand-mark{width:76px;height:76px;border-radius:50%;background:var(--yellow);border:4px solid #fff;display:grid;place-items:center;color:#111;text-align:center;font-weight:1000;font-size:13px;line-height:1.0;box-shadow:0 0 0 2px var(--yellow);transform:rotate(-8deg)}.brand-name{font-family:"Brush Script MT","Segoe Script",cursive;font-size:42px;font-weight:900;line-height:.82;white-space:nowrap}.brand-name small{display:block;font:900 20px Arial,sans-serif;color:var(--yellow);margin:8px 0 0 8px}
+nav{display:flex;align-items:center;gap:clamp(15px,3vw,38px);font-weight:700}nav a{padding:12px 18px;border-radius:28px}nav a.active,nav a:hover{background:var(--yellow);color:#111}
+.cart-top{border:2px solid var(--yellow);border-radius:30px;padding:10px 17px;position:relative;font-size:24px;background:transparent;color:white}.cart-count{position:absolute;right:-4px;top:-8px;background:var(--yellow);color:#111;border-radius:50%;font-size:12px;font-weight:900;width:23px;height:23px;display:grid;place-items:center}
+.hero{height:400px;position:relative;overflow:hidden;background:#090909;color:#fff;display:flex;align-items:center;padding:35px clamp(24px,8vw,100px);isolation:isolate}
+.hero:before{content:"";position:absolute;inset:0;background:url("assets/banner-principal.jpg") center/100% 100% no-repeat;z-index:-2}
+.hero:after{content:"";position:absolute;inset:0;background:radial-gradient(circle at 15% 55%,rgba(255,224,0,.15),transparent 28%),linear-gradient(0deg,rgba(0,0,0,.25),transparent);z-index:-1}
+.hero-logo{width:min(31vw,300px);height:min(31vw,300px);min-width:205px;min-height:205px;border-radius:50%;background:var(--yellow);border:9px solid #fff;outline:4px solid var(--yellow);color:#111;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;flex-shrink:0;box-shadow:0 10px 35px #0008}
+.hero-logo .round-top{font-size:clamp(12px,1.5vw,18px);font-weight:1000;letter-spacing:3px}.hero-logo strong{font-family:"Brush Script MT","Segoe Script",cursive;font-size:clamp(38px,6vw,70px);line-height:1.05;text-shadow:2px 3px #fff}.hero-logo span:last-child{font-size:clamp(13px,1.6vw,19px);font-weight:900}
+.hero-copy{margin-left:clamp(35px,7vw,90px);max-width:620px}.hero-copy h1{font-family:"Brush Script MT","Segoe Script",cursive;font-size:clamp(44px,7vw,83px);line-height:.98;margin:0 0 14px;font-weight:900;transform:rotate(-2deg)}.hero-copy h1 em{display:block;color:var(--yellow);font-style:normal}.hero-copy p{font-size:clamp(17px,2vw,24px);font-weight:700;margin:22px 0}
+.yellow-btn{background:var(--yellow);border:0;border-radius:35px;padding:14px 25px;font-size:20px;font-weight:900;color:#111;box-shadow:0 3px 0 #bda900}.yellow-btn:hover{filter:brightness(.94);transform:translateY(-1px)}
+.slide-arrow{position:absolute;top:44%;border:0;background:#0007;color:white;font-size:36px;padding:8px 14px}.slide-arrow.left{left:0}.slide-arrow.right{right:0}.dots{position:absolute;bottom:17px;left:50%;display:flex;gap:10px;transform:translateX(-50%)}.dots i{width:12px;height:12px;border-radius:50%;background:#fff}.dots i:first-child{background:var(--yellow)}
+section{padding:22px clamp(16px,2.5vw,28px) 8px}.section-title{display:flex;align-items:center;justify-content:center;gap:16px;margin:0 auto 14px;font-size:clamp(27px,3.5vw,39px);font-weight:900;text-align:center}.section-title:before,.section-title:after{content:"";height:6px;border-radius:8px;background:var(--yellow);flex:1;max-width:260px}
+.categories{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}.category{height:250px;border:3px solid var(--yellow);border-radius:23px;overflow:hidden;position:relative;background:#111;color:#fff;box-shadow:0 2px 2px #0002}.category img{width:100%;height:100%;object-fit:cover;display:block;filter:brightness(.83)}.category-label{position:absolute;bottom:0;left:0;right:0;background:var(--yellow);color:#111;padding:12px 14px;display:flex;align-items:center;gap:10px;min-height:64px}.category-icon{font-size:28px}.category-label strong{display:block;font-size:17px}.category-label small{display:block;font-size:13px;margin-top:2px}.category-arrow{margin-left:auto;border-radius:50%;background:#111;color:var(--yellow);width:30px;height:30px;display:grid;place-items:center;font-weight:900}
+.products{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}.product{border:2px solid #e2e2e2;border-radius:22px;padding:10px 12px 12px;text-align:center;min-width:0;box-shadow:0 1px 4px #0000000b}.product img{height:190px;width:100%;object-fit:contain;display:block;margin:0 auto 5px}.product h3{font-size:17px;margin:5px 0 3px}.price{font-size:27px;font-weight:900;margin:0 0 8px}.add-btn{background:var(--yellow);border:0;border-radius:30px;padding:11px 22px;font-weight:900;font-size:17px;width:min(100%,180px)}.add-btn:hover{background:#f0d300}
+.whatsapp-band{margin:22px clamp(16px,2vw,22px) 28px;background:linear-gradient(100deg,#08b83a,#007e24);border-radius:28px;color:white;display:flex;align-items:center;justify-content:space-around;padding:20px 28px;gap:18px;min-height:128px}.wa-left{display:flex;align-items:center;gap:22px;font-size:clamp(19px,2.5vw,27px);font-weight:1000;line-height:1.05}.wa-left .wa-icon{font-size:65px;border:5px solid white;border-radius:50%;width:82px;height:82px;display:grid;place-items:center}.wa-left strong{display:block;color:var(--yellow);font-size:clamp(25px,3.6vw,39px)}.wa-number{border-left:3px solid white;padding-left:25px;font-size:clamp(20px,3vw,36px);font-weight:900;white-space:nowrap}.wa-brand{font-family:"Brush Script MT","Segoe Script",cursive;color:var(--yellow);font-size:clamp(28px,4vw,46px);font-weight:900;white-space:nowrap}
+footer{background:#080808;color:white;display:flex;align-items:center;justify-content:space-around;gap:15px;padding:28px 22px;min-height:112px}.foot-item{display:flex;align-items:center;gap:12px;font-weight:700;line-height:1.25}.foot-icon{color:var(--yellow);font-size:34px}.foot-divider{height:65px;width:2px;background:var(--yellow)}.foot-logo{font-family:"Brush Script MT","Segoe Script",cursive;color:var(--yellow);font-size:35px;font-weight:900;text-align:center}.foot-logo small{display:block;font:italic 700 17px Arial}
+.cart-panel{position:fixed;right:18px;top:108px;width:min(390px,calc(100vw - 36px));background:white;z-index:40;border-radius:18px;box-shadow:0 12px 45px #0004;padding:20px;display:none;max-height:75vh;overflow:auto}.cart-panel.open{display:block}.cart-head{display:flex;justify-content:space-between;align-items:center}.cart-head h2{margin:0}.close-cart{border:0;background:#eee;border-radius:50%;width:32px;height:32px;font-size:20px}.cart-line{display:flex;justify-content:space-between;gap:10px;border-bottom:1px solid #eee;padding:12px 0}.qty{display:flex;align-items:center;gap:8px}.qty button{border:0;background:var(--yellow);border-radius:50%;width:25px;height:25px;font-weight:900}.cart-total{font-size:22px;font-weight:900;text-align:right;margin:16px 0}.checkout{width:100%;background:#08a52d;color:white;border:0;border-radius:30px;padding:14px;font-weight:900;font-size:17px}.empty{color:#777;text-align:center;padding:25px 0}
+@media(max-width:800px){header{height:auto;min-height:82px;flex-wrap:wrap;padding:10px 16px;gap:8px}.brand{min-width:0}.brand-mark{width:58px;height:58px;font-size:10px}.brand-name{font-size:32px}.brand-name small{font-size:15px}nav{order:3;width:100%;justify-content:center;gap:4px;overflow-x:auto}nav a{font-size:13px;padding:9px 12px;white-space:nowrap}.cart-top{margin-left:auto}.hero{height:340px;padding:25px 22px}.hero-logo{min-width:150px;min-height:150px;width:34vw;height:34vw;border-width:6px}.hero-copy{margin-left:25px}.categories{grid-template-columns:repeat(2,1fr)}.category{height:210px}.products{grid-template-columns:repeat(2,1fr)}.product img{height:170px}.whatsapp-band{flex-wrap:wrap;text-align:center}.wa-left{justify-content:center}.wa-number{border:0;padding:0}.foot-divider{display:none}footer{flex-wrap:wrap}.foot-item{width:42%;justify-content:center}}
+@media(max-width:480px){.hero{height:300px;padding:18px 14px}.hero-logo{min-width:112px;min-height:112px;width:31vw;height:31vw;border-width:4px}.hero-logo strong{font-size:31px}.hero-logo .round-top{font-size:9px;letter-spacing:1px}.hero-logo span:last-child{font-size:10px}.hero-copy{margin-left:17px}.hero-copy h1{font-size:39px}.hero-copy p{font-size:14px;margin:14px 0}.yellow-btn{font-size:14px;padding:11px 15px}.category{height:170px}.category-label{padding:8px;min-height:56px}.category-label strong{font-size:14px}.category-label small{font-size:11px}.category-icon{font-size:22px}.product{padding:8px}.product img{height:140px}.product h3{font-size:14px}.price{font-size:22px}.add-btn{font-size:14px;padding:10px 8px}.section-title{font-size:25px;gap:8px}.section-title:before,.section-title:after{height:4px}.wa-left{font-size:17px}.wa-left .wa-icon{width:60px;height:60px;font-size:42px;border-width:3px}.wa-left strong{font-size:25px}.wa-number{font-size:21px}.wa-brand{font-size:34px}.foot-item{width:100%;justify-content:flex-start}.foot-logo{width:100%}}
+
+.brand-mark{display:none}
+.brand-mark-img{width:76px;height:76px;border-radius:50%;object-fit:cover;flex-shrink:0}
+.hero{padding:0;display:block;height:auto;aspect-ratio:1024/399;background:#080808}
+.hero:before{background:url("assets/banner-principal.jpg") center/100% 100% no-repeat}
+.hero:after{display:none}
+.hero-hotspot{position:absolute;left:55.2%;top:78.3%;width:23.5%;height:15%;border:0;background:transparent;border-radius:40px}
+.hero-hotspot:focus-visible{outline:3px solid white}
+.hero-logo,.hero-copy,.slide-arrow,.dots{display:none}
+.footer-logo-img{width:160px;height:100px;object-fit:contain}
+.category img{object-fit:cover}
+@media(max-width:800px){
+ .brand-mark-img{width:58px;height:58px}
+ .hero{height:auto;aspect-ratio:1024/399;min-height:0}
+ .hero-hotspot{left:55%;top:78%;width:24%;height:16%}
+ .footer-logo-img{width:130px;height:80px}
+}
+@media(max-width:480px){
+ .hero{aspect-ratio:1024/399}
+ .hero-hotspot{left:55%;top:78%;width:24%;height:16%}
+}
+
+.catalog-section{padding-top:26px;padding-bottom:30px;background:#fffdf0}
+.catalog-tabs{display:flex;gap:9px;overflow-x:auto;padding:4px 2px 12px;justify-content:center}
+.catalog-tab{border:2px solid #e5cf00;background:#fff;border-radius:24px;padding:10px 16px;font-weight:800;white-space:nowrap;color:#171717}
+.catalog-tab.active,.catalog-tab:hover{background:var(--yellow)}
+.payment-note{text-align:center;color:#555;font-weight:700;margin:2px 0 16px}
+.catalog-list{display:flex;flex-direction:column;gap:10px;max-width:850px;margin:0 auto}
+.catalog-item{display:flex;align-items:center;gap:15px;background:#fff;border:1px solid #e5e5e5;border-left:5px solid var(--yellow);border-radius:15px;padding:10px 14px;box-shadow:0 2px 7px #0000000a;min-height:112px}
+.catalog-item img{width:78px;height:92px;object-fit:contain;flex-shrink:0;background:#fff;border-radius:9px}
+.beer-symbol{width:68px;height:72px;flex-shrink:0;border-radius:12px;background:linear-gradient(145deg,#fff2a8,#ffe000);display:grid;place-items:center;font-size:36px}.beer-actions{display:flex;flex-direction:column;gap:6px}.beer-actions .catalog-add{min-width:88px}.delivery-note{text-align:center;background:#fff2b2;border:1px solid #ead400;border-radius:12px;padding:12px;font-weight:900;max-width:850px;margin:12px auto}.catalog-info{flex:1;min-width:0}.catalog-info h3{margin:0 0 5px;font-size:17px}.catalog-info p{margin:0;color:#666;font-size:12px}
+.catalog-price{font-size:21px;font-weight:900;white-space:nowrap;margin:0 0 7px;text-align:right}
+.catalog-add{background:var(--yellow);border:0;border-radius:22px;padding:9px 14px;font-weight:900;white-space:nowrap}
+.combo-heading{max-width:850px;margin:24px auto 10px;font-size:22px;font-weight:900;color:#111}
+.combo-intro{max-width:850px;margin:0 auto 12px;background:#fff6b5;border:1px solid #ead400;padding:13px 15px;border-radius:12px;font-weight:700;line-height:1.45}
+.combo-tag{display:inline-block;background:#111;color:var(--yellow);border-radius:20px;padding:4px 9px;font-size:11px;font-weight:900;margin-bottom:5px}
+.age-note{text-align:center;font-size:11px;color:#777;margin:18px 0 0}
+@media(max-width:600px){.catalog-tabs{justify-content:flex-start}.catalog-item{gap:10px;padding:9px;min-height:100px}.catalog-item img{width:66px;height:82px}.beer-symbol{width:54px;height:62px;font-size:29px}.beer-actions .catalog-add{min-width:70px;padding:8px 7px;font-size:12px}.catalog-info h3{font-size:15px}.catalog-price{font-size:18px}.catalog-add{padding:8px 10px;font-size:12px}.combo-heading{font-size:20px}}
+
+</style>
+</head>
+<body>
+<header>
+  <a class="brand" href="#inicio" aria-label="Brabo's Distribuidora">
+    <img class="brand-mark-img" src="assets/logo-cabecalho.jpg" alt="Logo Brabo's">
+    <span class="brand-name">Brabo's<small>Distribuidora</small></span>
+  </a>
+  <nav aria-label="Navegação principal">
+    <a class="active" href="#inicio">Início</a><a href="#produtos">Produtos</a><a href="#categorias">Categorias</a><a href="#sobre">Sobre</a><a href="#contato">Contato</a>
+  </nav>
+  <button class="cart-top" id="openCart" aria-label="Abrir carrinho">🛒<span class="cart-count" id="cartCount">0</span></button>
+</header>
+
+<main>
+<section class="hero" id="inicio">
+  <button class="hero-hotspot" onclick="goWhatsApp()" aria-label="Faça seu pedido pelo WhatsApp"></button>
+</section>
+
+<section id="categorias">
+  <h2 class="section-title">Nossas Categorias</h2>
+  <div class="categories">
+    <a class="category" href="#catalogo" onclick="showCategory('cervejas')"><img src="assets/categoria-cervejas.jpg" alt="Cervejas"><div class="category-label"><span class="category-icon">🍺</span><span><strong>Cervejas</strong><small>Latão, caixas e long neck</small></span><b class="category-arrow">›</b></div></a>
+    <a class="category" href="#catalogo" onclick="showCategory('destilados')"><img src="assets/categoria-destilados.jpg" alt="Destilados"><div class="category-label"><span class="category-icon">🍸</span><span><strong>Destilados</strong><small>Vodka, whisky e gin</small></span><b class="category-arrow">›</b></div></a>
+    <a class="category" href="#catalogo" onclick="showCategory('refrigerantes')"><img src="assets/categoria-refrigerantes.jpg" alt="Refrigerantes"><div class="category-label"><span class="category-icon">🥤</span><span><strong>Refrigerantes</strong><small>Diversas marcas</small></span><b class="category-arrow">›</b></div></a>
+    <a class="category" href="#catalogo" onclick="showCategory('outras')"><img src="assets/categoria-outras.jpg" alt="Outras bebidas"><div class="category-label"><span class="category-icon">💧</span><span><strong>Outras Bebidas</strong><small>Água, energético e mais</small></span><b class="category-arrow">›</b></div></a>
+  </div>
+</section>
+
+<section id="catalogo" class="catalog-section">
+  <h2 class="section-title">Escolha sua categoria</h2>
+  <div class="catalog-tabs">
+    <button class="catalog-tab active" onclick="showCategory('latao')">🍺 Latão e caixas</button>
+    <button class="catalog-tab" onclick="showCategory('longneck')">🍾 Long Neck</button>
+    <button class="catalog-tab" onclick="showCategory('ice')">🍹 Ice</button>
+    <button class="catalog-tab" onclick="showCategory('zero')">🚫 Zero álcool</button>
+    <button class="catalog-tab" onclick="showCategory('destilados')">🥃 Destilados</button>
+    <button class="catalog-tab" onclick="showCategory('refrigerantes')">🥤 Refrigerantes</button>
+    <button class="catalog-tab" onclick="showCategory('outras')">💧 Outras bebidas</button>
+  </div>
+  <p class="payment-note">Preços para pagamento em dinheiro ou Pix.</p>
+  <div id="catalogList" class="catalog-list"></div>
+  <p class="age-note">Venda e fornecimento de bebidas alcoólicas proibidos para menores de 18 anos.</p>
+</section>
+
+<section id="produtos">
+  <h2 class="section-title">Produtos em Destaque</h2>
+  <div class="products" id="productGrid">
+    <article class="product"><img src="assets/produto-heineken.jpg" alt="Heineken Long Neck"><h3>Heineken Long Neck</h3><p class="price">R$ 7,50</p><button class="add-btn" onclick="addToCart('Heineken Long Neck',7.50)">🛒 Adicionar</button></article>
+    <article class="product"><img src="assets/produto-smirnoff.jpg" alt="Smirnoff 998ml"><h3>Smirnoff 998ml</h3><p class="price">R$ 59,90</p><button class="add-btn" onclick="addToCart('Smirnoff 998ml',59.90)">🛒 Adicionar</button></article>
+    <article class="product"><img src="assets/produto-brahma.jpg" alt="Brahma Lata"><h3>Brahma Lata</h3><p class="price">R$ 5,00</p><button class="add-btn" onclick="addToCart('Brahma Lata',5.00)">🛒 Adicionar</button></article>
+    <article class="product"><img src="assets/produto-cocacola.jpg" alt="Coca-Cola 2L"><h3>Coca-Cola 2L</h3><p class="price">R$ 10,90</p><button class="add-btn" onclick="addToCart('Coca-Cola 2L',10.90)">🛒 Adicionar</button></article>
+  </div>
+</section>
+
+<div class="whatsapp-band" id="contato">
+  <div class="wa-left"><span class="wa-icon">☏</span><span>FAZER PEDIDO PELO<strong>WHATSAPP</strong></span></div>
+  <div class="wa-number">☎ 27 99512-2921</div><div class="wa-brand">Brabo's</div>
+</div>
+</main>
+
+<footer id="sobre">
+  <div class="foot-item"><span class="foot-icon">📍</span><span>Distribuidora Brabo's<br>Entrega para toda a região!</span></div><div class="foot-divider"></div>
+  <div class="foot-item"><span class="foot-icon">🛡️</span><span>Compra segura</span></div><div class="foot-divider"></div>
+  <div class="foot-item"><span class="foot-icon">❄️</span><span>Bebida sempre gelada</span></div><div class="foot-divider"></div>
+  <img class="footer-logo-img" src="assets/logo-rodape.jpg" alt="Brabo's Delivery de bebidas">
+</footer>
+
+<aside class="cart-panel" id="cartPanel" aria-label="Carrinho de compras">
+  <div class="cart-head"><h2>Seu carrinho</h2><button class="close-cart" id="closeCart" aria-label="Fechar">×</button></div>
+  <div id="cartItems"><p class="empty">Seu carrinho está vazio.</p></div>
+  <div class="cart-total" id="cartTotal">Total: R$ 0,00</div>
+  <button class="checkout" onclick="checkout()">Finalizar pedido pelo WhatsApp</button>
+</aside>
+
+<script>
+
+const catalogData={
+ latao:[
+  {name:'Stella Gold Latão',unit:8,box:84},
+  {name:'Brahma Latão',unit:6,box:60},
+  {name:'Skol Latão',unit:6,box:60},
+  {name:'Antarctica Latão',unit:6,box:60},
+  {name:'Original Latão',unit:7,box:74},
+  {name:'Amstel Latão',unit:6,box:65},
+  {name:'Bud Latão',unit:7,box:72},
+  {name:'Stella Artois Latão',unit:8,box:72},
+  {name:'Heineken Latão',unit:8,box:82},
+  {name:'BG Latão',unit:6,box:60},
+  {name:'Puro Malte Latão',unit:5,box:47}
+ ],
+ longneck:[['Heineken Long Neck',8],['Corona Long Neck',8],['Amstel Ultra Long Neck',7],['Império Ultra Long Neck',6],['Stella Gold Long Neck',8],['Bud Long Neck',7],['Michelob Long Neck',8]],
+ ice:[['Ice 51',7]],
+ zero:[],
+ destilados:[
+  ["Buchanan's",'260,00','foto-whisky.jpg',260],['Red Label','119,00','foto-whisky.jpg',119],["Jack Daniel's",'180,00','foto-whisky.jpg',180],["Jack Daniel's saborizado",'190,00','foto-whisky.jpg',190],['Black Label','190,00','foto-whisky.jpg',190],['Cavalo Branco','99,00','foto-whisky.jpg',99],['Chivas','160,00','foto-whisky.jpg',160],["Ballantine's",'99,00','foto-whisky.jpg',99],['Old Parr','220,00','foto-whisky.jpg',220],['Tanqueray','160,00','foto-gin.jpg',160],['Balena','160,00','foto-destilado.jpg',160],['Licor 43','180,00','foto-destilado.jpg',180],['Absolut','110,00','foto-vodka.jpg',110],['Orloff','39,00','foto-vodka.jpg',39],['Kriakof','25,00','foto-vodka.jpg',25],['Busca Brisa','60,00','foto-destilado.jpg',60],['Gin Rock','39,00','foto-gin.jpg',39],['Black Fire','28,00','foto-destilado.jpg',28],['José Cuervo Tequila','180,00','foto-destilado.jpg',180],['Beefeater','130,00','foto-gin.jpg',130],['Bob Pinga','60,00','foto-destilado.jpg',60],['Brisa Mágica','50,00','foto-destilado.jpg',50],['Campari (temperatura ambiente)','69,00','foto-destilado.jpg',69],['Campari gelado','77,00','foto-destilado.jpg',77],['Aperol','60,00','foto-destilado.jpg',60],['Bananinha','37,00','foto-destilado.jpg',37],['Canelinha','37,00','foto-destilado.jpg',37],['Fernet','28,00','foto-destilado.jpg',28],['Dreher','35,00','foto-destilado.jpg',35],['Ciroc','250,00','foto-vodka.jpg',250],['Paratudo gelado','20,00','foto-destilado.jpg',20],['Paratudo quente','18,00','foto-destilado.jpg',18]
+ ],
+ refrigerantes:[['Coca-Cola 2L','10,90','produto-cocacola.jpg',10.9]],
+ outras:[['Água e outras bebidas','Consulte disponibilidade','categoria-outras.jpg',0]]
+};
+const comboData=[['Combo Red Label','150,00','foto-whisky.jpg',150],["Combo Ballantine's",'135,00','foto-whisky.jpg',135],['Combo Cavalo Branco','140,00','foto-whisky.jpg',140],['Combo Orloff','70,00','foto-vodka.jpg',70],['Combo Absolut','140,00','foto-vodka.jpg',140],['Combo Smirnoff','76,00','foto-vodka.jpg',76]];
+function catalogRow(item,combo=false){
+ const [name,price,img,value]=item;
+ return `<article class="catalog-item"><img src="assets/${img}" alt="Foto ilustrativa de ${name}"><div class="catalog-info">${combo?'<span class="combo-tag">COMBO</span>':''}<h3>${name}</h3><p>Dinheiro ou Pix</p></div><div><div class="catalog-price">R$ ${price}</div><button class="catalog-add" onclick="addToCart('${name.replace(/'/g,"\'")}',${value})">＋ Adicionar</button></div></article>`;
+}
+function showCategory(category){
+ const names={latao:'Latão e caixas',longneck:'Long Neck',ice:'Ice',zero:'Zero álcool',destilados:'Destilados',refrigerantes:'Refrigerantes',outras:'Outras bebidas'};
+ document.querySelectorAll('.catalog-tab').forEach(b=>b.classList.toggle('active',b.textContent.toLowerCase().includes(names[category].toLowerCase().split(' ')[0])));
+ const list=document.getElementById('catalogList');
+ let html='';
+ if(category==='latao'){
+  html=(catalogData.latao||[]).map(x=>`<article class="catalog-item beer-item"><div class="beer-symbol">🍺</div><div class="catalog-info"><h3>${x.name}</h3><p>Unidade: ${money(x.unit)} · Caixa: ${money(x.box)}</p></div><div class="beer-actions"><button class="catalog-add" onclick="addToCart('${x.name} (unidade)',${x.unit})">Unidade</button><button class="catalog-add" onclick="addToCart('${x.name} (caixa)',${x.box})">Caixa</button></div></article>`).join('');
+  html += '<p class="delivery-note">🚚 Taxa de entrega: R$ 48,00</p>';
+ } else if(category==='longneck' || category==='ice'){
+  html=(catalogData[category]||[]).map(x=>`<article class="catalog-item beer-item"><div class="beer-symbol">${category==='ice'?'🍹':'🍾'}</div><div class="catalog-info"><h3>${x[0]}</h3><p>Unidade</p></div><div><div class="catalog-price">${money(x[1])}</div><button class="catalog-add" onclick="addToCart('${x[0]}',${x[1]})">＋ Adicionar</button></div></article>`).join('');
+ } else if(category==='zero'){
+  html='<p class="empty">Nenhum produto zero álcool cadastrado no momento.</p>';
+ } else {
+  html=(catalogData[category]||[]).map(x=>catalogRow(x)).join('');
+  if(category==='destilados') html += `<h3 class="combo-heading">Combos Brabo's</h3><div class="combo-intro">1 whisky OU vodka + 3 gelos + 1 energético Start OU Bally 2L + 2 copos.</div>`+comboData.map(x=>catalogRow(x,true)).join('');
+ }
+ list.innerHTML=html || '<p class="empty">Em breve, novos produtos nesta categoria.</p>';
+}
+
+const PHONE='5527995122921';
+const cart={};
+const money=v=>v.toLocaleString('pt-BR',{style:'currency',currency:'BRL'});
+function addToCart(name,price){if(cart[name])cart[name].qty++;else cart[name]={price,qty:1};renderCart();document.getElementById('cartPanel').classList.add('open')}
+function changeQty(name,delta){if(!cart[name])return;cart[name].qty+=delta;if(cart[name].qty<=0)delete cart[name];renderCart()}
+function renderCart(){
+ const entries=Object.entries(cart),count=entries.reduce((s,[,v])=>s+v.qty,0),total=entries.reduce((s,[,v])=>s+v.qty*v.price,0);
+ document.getElementById('cartCount').textContent=count;
+ document.getElementById('cartTotal').textContent='Total: '+money(total);
+ document.getElementById('cartItems').innerHTML=entries.length?entries.map(([name,item])=>`<div class="cart-line"><span><b>${name}</b><br>${money(item.price)} cada</span><span class="qty"><button onclick="changeQty('${name.replace(/'/g,"\\'")}',-1)">−</button>${item.qty}<button onclick="changeQty('${name.replace(/'/g,"\\'")}',1)">+</button></span></div>`).join(''):'<p class="empty">Seu carrinho está vazio.</p>';
+}
+function checkout(){
+ const entries=Object.entries(cart);if(!entries.length){alert('Adicione pelo menos um produto ao carrinho.');return}
+ const total=entries.reduce((s,[,v])=>s+v.qty*v.price,0);
+ const lines=entries.map(([name,v])=>`${v.qty}x ${name} — ${money(v.qty*v.price)}`).join('\n');
+ const msg=`Olá, Brabo's! Quero fazer este pedido:\n\n${lines}\n\nTotal dos produtos: ${money(total)}\n\nComo faço para confirmar a entrega?`;
+ window.open(`https://wa.me/${PHONE}?text=${encodeURIComponent(msg)}`,'_blank');
+}
+function goWhatsApp(){window.open(`https://wa.me/${PHONE}?text=${encodeURIComponent("Olá, Brabo's! Gostaria de fazer um pedido.")}`,'_blank')}
+document.getElementById('openCart').addEventListener('click',()=>document.getElementById('cartPanel').classList.toggle('open'));
+document.getElementById('closeCart').addEventListener('click',()=>document.getElementById('cartPanel').classList.remove('open'));
+showCategory("latao");
+</script>
+</body>
+</html>
