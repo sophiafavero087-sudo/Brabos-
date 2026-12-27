@@ -1,0 +1,225 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#080808">
+<title>Brabo's | Painel administrativo</title>
+<style>
+:root{--bg:#080808;--panel:#151515;--line:#303030;--yellow:#ffe000;--text:#f5f5f5;--muted:#aaa;--green:#21c55d;--red:#ef4444}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--text);font-family:Arial,sans-serif;padding:20px}
+main{max-width:850px;margin:0 auto}
+header{border-bottom:2px solid var(--yellow);padding:8px 0 18px;margin-bottom:22px}
+h1{margin:0;color:var(--yellow);font-size:27px}
+.subtitle{color:var(--muted);margin:7px 0 0}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:18px;margin:16px 0}
+h2{font-size:19px;margin:0 0 15px}
+label{display:block;font-size:13px;color:var(--muted);margin:12px 0 6px}
+input,select{width:100%;padding:13px;border-radius:9px;border:1px solid #444;background:#090909;color:white;font-size:16px}
+button{border:0;border-radius:9px;padding:12px 15px;font-weight:bold;cursor:pointer;font-size:14px}
+.primary{background:var(--yellow);color:#111}
+.secondary{background:#333;color:#fff}
+.danger{background:#7f1d1d;color:white}
+.actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:15px}
+.row{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.product{border:1px solid var(--line);border-radius:10px;padding:13px;margin:10px 0;display:flex;justify-content:space-between;gap:12px;align-items:center}
+.product small{display:block;color:var(--muted);margin-top:5px}
+.hidden{display:none!important}
+#status{padding:11px;border-radius:8px;background:#222;color:#eee;margin:12px 0;white-space:pre-wrap}
+#status.good{color:#86efac}#status.bad{color:#fca5a5}
+.note{color:var(--muted);font-size:13px;line-height:1.5}
+@media(max-width:560px){body{padding:13px}.row{grid-template-columns:1fr}.product{align-items:flex-start;flex-direction:column}}
+</style>
+</head>
+<body>
+<main>
+<header>
+<h1>BRABO'S — ADMIN</h1>
+<p class="subtitle">Painel de gerenciamento de produtos</p>
+</header>
+
+<div id="status">Carregando Firebase...</div>
+
+<section class="card" id="loginCard">
+<h2>Entrar como administrador</h2>
+<label for="email">E-mail cadastrado no Firebase</label>
+<input id="email" type="email" autocomplete="username" placeholder="Seu e-mail">
+<label for="password">Senha</label>
+<input id="password" type="password" autocomplete="current-password" placeholder="Sua senha">
+<div class="actions"><button class="primary" id="loginBtn">Entrar</button></div>
+<p class="note">Use a mesma conta criada em Firebase Authentication. Nunca compartilhe sua senha.</p>
+</section>
+
+<section id="adminArea" class="hidden">
+<div class="actions" style="justify-content:space-between">
+<h2>Produtos cadastrados</h2>
+<button class="secondary" id="logoutBtn">Sair</button>
+</div>
+
+<section class="card">
+<h2 id="formTitle">Adicionar produto</h2>
+<input type="hidden" id="productId">
+<div class="row">
+<div><label for="name">Nome do produto</label><input id="name" placeholder="Ex.: Refrigerante 2L"></div>
+<div><label for="category">Categoria</label>
+<select id="category">
+<option value="latao">Latão</option><option value="long-neck">Long neck</option>
+<option value="ice">Ice</option><option value="destilados">Destilados</option>
+<option value="refrigerantes">Refrigerantes</option><option value="combos">Combos</option>
+<option value="outros">Outros</option>
+</select></div>
+</div>
+<div class="row">
+<div><label for="price">Preço (R$)</label><input id="price" type="number" min="0" step="0.01" placeholder="0,00"></div>
+<div><label for="stock">Estoque</label><input id="stock" type="number" min="0" step="1" value="0"></div>
+</div>
+<label for="image">Endereço da imagem (opcional)</label><input id="image" type="url" placeholder="Deixe vazio se não usar foto">
+<label><input id="active" type="checkbox" checked style="width:auto;margin-right:8px">Produto ativo / visível</label>
+<div class="actions">
+<button class="primary" id="saveBtn">Salvar produto</button>
+<button class="secondary" id="cancelBtn" type="button">Limpar formulário</button>
+</div>
+</section>
+
+<section class="card">
+<h2>Lista de produtos</h2>
+<div class="actions"><button class="secondary" id="refreshBtn">Atualizar lista</button></div>
+<div id="products">Carregando produtos...</div>
+</section>
+</section>
+</main>
+
+<script type="module">
+import "./firebase.js";
+
+const $ = id => document.getElementById(id);
+const status = (message, type="") => {
+  $("status").textContent = message;
+  $("status").className = type;
+};
+const waitForFirebase = async () => {
+  for (let i=0;i<60;i++) {
+    if (window.brabosFirebase) return window.brabosFirebase;
+    await new Promise(resolve => setTimeout(resolve,100));
+  }
+  throw new Error("Não foi possível carregar firebase.js. Confira se ele está na mesma pasta de index.html.");
+};
+
+let fb;
+try {
+  fb = await waitForFirebase();
+  status("Firebase conectado. Entre com sua conta de administrador.","good");
+} catch (e) {
+  status(e.message,"bad");
+}
+
+function clearForm(){
+  $("productId").value="";
+  $("name").value="";
+  $("category").value="latao";
+  $("price").value="";
+  $("stock").value="0";
+  $("image").value="";
+  $("active").checked=true;
+  $("formTitle").textContent="Adicionar produto";
+  $("saveBtn").textContent="Salvar produto";
+}
+function money(value){
+  return Number(value||0).toLocaleString("pt-BR",{style:"currency",currency:"BRL"});
+}
+async function loadProducts(){
+  if(!fb) return;
+  $("products").textContent="Carregando...";
+  try{
+    const items=await fb.listarProdutos();
+    if(!items.length){$("products").textContent="Nenhum produto cadastrado ainda.";return;}
+    $("products").innerHTML="";
+    items.sort((a,b)=>(a.nome||"").localeCompare(b.nome||"","pt-BR"));
+    for(const p of items){
+      const item=document.createElement("div");
+      item.className="product";
+      const info=document.createElement("div");
+      const title=document.createElement("strong");
+      title.textContent=p.nome||"Produto sem nome";
+      const details=document.createElement("small");
+      details.textContent=`${p.categoria||"Sem categoria"} • ${money(p.preco)} • Estoque: ${p.estoque??0} • ${p.ativo===false?"Inativo":"Ativo"}`;
+      info.append(title,details);
+      const buttons=document.createElement("div");
+      buttons.className="actions";
+      const edit=document.createElement("button");
+      edit.className="secondary";edit.textContent="Editar";
+      edit.addEventListener("click",()=>{
+        $("productId").value=p.id;
+        $("name").value=p.nome||"";
+        $("category").value=p.categoria||"latao";
+        $("price").value=p.preco??"";
+        $("stock").value=p.estoque??0;
+        $("image").value=p.imagem||"";
+        $("active").checked=p.ativo!==false;
+        $("formTitle").textContent="Editar produto";
+        $("saveBtn").textContent="Atualizar produto";
+        window.scrollTo({top:0,behavior:"smooth"});
+      });
+      const del=document.createElement("button");
+      del.className="danger";del.textContent="Excluir";
+      del.addEventListener("click",async()=>{
+        if(!confirm(`Excluir "${p.nome||"este produto"}"?`)) return;
+        try{await fb.excluirProduto(p.id);status("Produto excluído.","good");await loadProducts();}
+        catch(e){status("Erro ao excluir: "+e.message,"bad");}
+      });
+      buttons.append(edit,del);item.append(info,buttons);$("products").append(item);
+    }
+  }catch(e){$("products").textContent="Não foi possível carregar. "+e.message;}
+}
+
+$("loginBtn").addEventListener("click",async()=>{
+  if(!fb)return;
+  const email=$("email").value.trim(), senha=$("password").value;
+  if(!email||!senha){status("Informe e-mail e senha.","bad");return;}
+  $("loginBtn").disabled=true;
+  try{await fb.login(email,senha);$("password").value="";status("Login realizado.","good");}
+  catch(e){status("Falha no login: "+e.message,"bad");}
+  finally{$("loginBtn").disabled=false;}
+});
+$("logoutBtn").addEventListener("click",async()=>{
+  try{await fb.logout();status("Você saiu do painel.");}
+  catch(e){status("Erro ao sair: "+e.message,"bad");}
+});
+$("saveBtn").addEventListener("click",async()=>{
+  const nome=$("name").value.trim();
+  const preco=Number($("price").value);
+  const estoque=Number($("stock").value);
+  if(!nome){status("Digite o nome do produto.","bad");return;}
+  if($("price").value===""||!Number.isFinite(preco)||preco<0){status("Informe um preço válido.","bad");return;}
+  if(!Number.isInteger(estoque)||estoque<0){status("Informe um estoque inteiro igual ou maior que zero.","bad");return;}
+  const dados={nome,categoria:$("category").value,preco,estoque,ativo:$("active").checked,imagem:$("image").value.trim()};
+  $("saveBtn").disabled=true;
+  try{
+    const id=$("productId").value;
+    if(id) await fb.atualizarProduto(id,dados); else await fb.adicionarProduto(dados);
+    status(id?"Produto atualizado com sucesso.":"Produto cadastrado com sucesso.","good");
+    clearForm();await loadProducts();
+  }catch(e){status("Não foi possível salvar. "+e.message,"bad");}
+  finally{$("saveBtn").disabled=false;}
+});
+$("cancelBtn").addEventListener("click",clearForm);
+$("refreshBtn").addEventListener("click",loadProducts);
+
+if(fb){
+  fb.observarLogin(async user=>{
+    const logged=!!user;
+    $("loginCard").classList.toggle("hidden",logged);
+    $("adminArea").classList.toggle("hidden",!logged);
+    if(logged){
+      status("Administrador conectado. UID verificado pelo Firebase.","good");
+      await loadProducts();
+    }else{
+      $("products").textContent="";
+      status("Entre com a conta autorizada para gerenciar os produtos.");
+    }
+  });
+}
+</script>
+</body>
+</html>
